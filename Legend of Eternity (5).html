@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Legend of Eternity — Crônicas de Eldoria</title>
+<meta name="claude:search" content="Demonstração jogável de um RPG medieval de fantasia para um jogador, chamado Legend of Eternity. Você começa um Novo Jogo e explora a Vila de Pedra Baixa, com casas de enxaimel, praça de pedra, feira, estandartes com uma chama e fumaça nas chaminés, usando teclado ou um analógico na tela do celular, com câmera que acompanha o personagem e progresso salvo no navegador. Faz parte da campanha Crônicas de Eldoria, O Reino das Seis Chamas, no mundo de Aelyndor. Também conhecido como RPG offline ou jogo de fantasia.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&display=swap">
+<style>
+:root{--bg:#e6e9ee;--fg:#1b2030;--mut:#566074;--line:#b4bccb;
+--f1:#d93a2b;--f2:#e89a12;--f3:#2f9e5e;--f4:#2f7fd6;--f5:#7c4fcf;--f6:#cf3a86;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10131a;--fg:#ece8dc;--mut:#98a0ae;--line:#343c4e;
+--f1:#ff5a47;--f2:#ffb52e;--f3:#4fd184;--f4:#4da3ff;--f5:#a47cff;--f6:#ff5fa8}}
+:root[data-theme="dark"]{--bg:#10131a;--fg:#ece8dc;--mut:#98a0ae;--line:#343c4e;
+--f1:#ff5a47;--f2:#ffb52e;--f3:#4fd184;--f4:#4da3ff;--f5:#a47cff;--f6:#ff5fa8}
+*,*::before,*::after{box-sizing:inherit}
+html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;min-height:100%;background:var(--bg);color:var(--fg);font:18px/1.6 "IM Fell English",Georgia,"Times New Roman",serif}
+main{max-width:1100px;margin:0 auto;padding:16px 16px 40px}
+main>section:not(.play){max-width:540px;margin:0 auto}
+h1,h2,h3{font-weight:400;margin:0}
+h2{font-size:1.9rem;line-height:1.15}
+h3{font-size:1.25rem;margin:1.4em 0 .3em}
+p{margin:.4em 0}
+.mut{color:var(--mut)}.small{font-size:.9rem}
+code,pre{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.78rem}
+code{word-break:break-all}
+.title{display:flex;flex-direction:column;align-items:center;text-align:center;padding-top:4vh}
+h1{font-size:clamp(2.4rem,13vw,3.6rem);line-height:1.05;margin:.35em 0 .3em}
+.camp{font-size:1.5rem;margin:.2em 0 0}
+.sub{font-size:1.2rem;font-style:italic;color:var(--mut);margin:0 0 .4em}
+.flames{display:flex;gap:10px;align-items:flex-end;height:40px}
+.flames i{width:15px;background:var(--c);border-radius:50% 50% 50% 50%/65% 65% 35% 35%;box-shadow:0 0 14px var(--c);transform-origin:bottom;animation:fl 1.8s ease-in-out infinite}
+.flames i:nth-child(1){--c:var(--f1);height:24px}
+.flames i:nth-child(2){--c:var(--f2);height:32px;animation-delay:.3s}
+.flames i:nth-child(3){--c:var(--f3);height:27px;animation-delay:.6s}
+.flames i:nth-child(4){--c:var(--f4);height:36px;animation-delay:.15s}
+.flames i:nth-child(5){--c:var(--f5);height:26px;animation-delay:.45s}
+.flames i:nth-child(6){--c:var(--f6);height:30px;animation-delay:.75s}
+@keyframes fl{50%{transform:scale(.88,1.22);opacity:.82}}
+@media (prefers-reduced-motion:reduce){.flames i{animation:none}}
+.menu{display:grid;gap:12px;width:100%;max-width:320px;margin:26px 0 18px}
+.btn{min-height:48px;padding:8px 18px;border:1px solid var(--fg);border-radius:4px;background:var(--fg);color:var(--bg);font:inherit;font-size:1.1rem;letter-spacing:.04em;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--fg);border-color:var(--line)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn small{display:block;font-size:.8rem;letter-spacing:0;opacity:.8}
+button:focus-visible{outline:3px solid var(--f4);outline-offset:2px}
+.back{min-height:40px;margin-bottom:12px}
+.note{border-left:3px solid var(--f1);padding:2px 0 2px 14px;text-align:left}
+.lore{border-left:3px solid var(--f2);padding:2px 0 2px 14px;margin:18px 0}
+.toc{margin:10px 0 18px}
+.toc button{display:flex;justify-content:space-between;align-items:baseline;gap:12px;width:100%;min-height:52px;padding:10px 2px;background:none;border:0;border-bottom:1px dotted var(--mut);color:var(--fg);font:inherit;font-size:1.2rem;text-align:left;cursor:pointer}
+.st{font-style:italic;font-size:.95rem;color:var(--mut)}
+.item{padding:10px 0;border-bottom:1px dotted var(--mut)}
+.row{display:flex;gap:10px}.row .btn{flex:1}
+pre{overflow-x:auto;margin:.5em 0;padding:10px;border:1px solid var(--line);border-radius:4px}
+ul{padding-left:1.2em}
+.btn.wide{width:100%}
+.hud{display:flex;gap:8px;justify-content:center;margin-bottom:8px}
+.btn.sm{flex:1 1 0;max-width:170px;min-height:44px;padding:4px 8px;font-size:1rem;letter-spacing:0}
+.play{margin-bottom:-32px}
+.view{position:relative;width:fit-content;max-width:100%;margin:0 auto}
+canvas{display:block;border-radius:6px;touch-action:none;background:#5b8a3a;box-shadow:0 0 0 2px var(--line)}
+.region{position:absolute;left:12px;top:8px;margin:0;font-size:1.05rem;font-style:italic;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.85);pointer-events:none}
+.toast{position:absolute;left:50%;top:40px;transform:translateX(-50%);margin:0;max-width:92%;padding:6px 14px;border-radius:4px;background:rgba(16,19,26,.85);color:#ece8dc;text-align:center;font-size:.95rem;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.show{opacity:1}
+.pad{display:none;position:fixed;left:max(16px,env(safe-area-inset-left));bottom:max(16px,env(safe-area-inset-bottom));width:clamp(116px,32vw,148px);height:clamp(116px,32vw,148px);border-radius:50%;border:2px solid rgba(255,255,255,.85);background:rgba(20,24,32,.35);touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;z-index:5}
+.pad i{position:absolute;left:50%;top:50%;width:44%;height:44%;margin:-22% 0 0 -22%;border-radius:50%;background:rgba(255,255,255,.85);box-shadow:0 0 0 2px rgba(0,0,0,.35);pointer-events:none}
+@media (any-pointer:coarse){.pad{display:block}}
+@media (prefers-reduced-motion:reduce){.toast{transition:none}}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script>
+"use strict";
+/* LEGEND OF ETERNITY v0.3.0: estrutura inicial, jogo local para um jogador.
+   Cada bloco MÓDULO abaixo vira um arquivo em src/ quando o projeto for dividido em pastas. */
+
+/* === MÓDULO core/config.js === */
+const CONFIG={version:"0.3.0",saveVersion:1,mode:"offline",
+ campaign:{title:"Crônicas de Eldoria",subtitle:"O Reino das Seis Chamas",world:"Aelyndor"}};
+const C=CONFIG.campaign;
+
+/* === MÓDULO core/registry.js (cada sistema do jogo se registra aqui) === */
+const Registry={list:[],add(m){this.list.push(m);return m},get(id){return this.list.find(m=>m.id===id)}};
+
+/* === MÓDULOS modules/* (esqueletos; newState() cria a parte do estado de cada sistema) === */
+Registry.add({id:"story",title:"História",path:"src/modules/story/",status:"esqueleto",
+ desc:"Capítulos, cenas, diálogos e escolhas da campanha.",
+ newState:()=>({chapter:0,flags:{}})});
+/* === MÓDULO modules/maps (cenas jogáveis; os dados de cada cena ficam em Scenes) === */
+const Scenes={};
+/* objetos de cena: w,h em tiles; solid = [dx,dy,w,h] a partir do canto do objeto (null = só enfeite) */
+const PROPS={barrel:{w:1,h:1,solid:[.2,.4,.6,.5]},crate:{w:1,h:1,solid:[.1,.35,.8,.6]},hay:{w:1,h:1,solid:[.08,.35,.84,.6]},
+ lamp:{w:1,h:1,solid:[.4,.72,.2,.2]},banner:{w:1,h:1,solid:[.4,.78,.2,.18]},sign:{w:1,h:1,solid:[.38,.72,.24,.2]},
+ stall:{w:2,h:1,solid:[.05,.25,1.9,.75]},cart:{w:2,h:1,solid:[.1,.3,1.8,.65]},rocks:{w:1,h:1,solid:[.25,.5,.5,.35]}};
+Scenes["pedra-baixa"]={name:"Vila de Pedra Baixa",w:20,h:14,spawn:{x:9.5,y:7},gate:[9,2],plaza:[8,5,4,4],
+ paths:[[1,6,18,2],[9,8,2,5]],
+ houses:[[2,2,4,3,"#9c3d2e"],[8,2,4,3,"#3f5f7f"],[14,2,4,3,"#6b4a2f"],[2,9,4,3,"#5b6b3a"],[14,9,4,3,"#8a3f4d"]],
+ trees:[[6,3],[7,4],[12,3],[1,5],[18,5],[1,8],[18,8],[7,12],[12,12]],
+ bushes:[[13,4],[1,3],[18,3],[5,12],[14,12],[1,11],[18,11]],
+ wells:[[12,5]],
+ props:[["barrel",2,5],["crate",5,5],["barrel",14,5],["crate",17,5],["lamp",8,5],["lamp",11,8],["sign",8,8],
+  ["banner",8,12],["banner",11,12],["stall",6,10],["cart",11,10],["hay",17,12],["rocks",13,8],["rocks",1,9]],
+ decor:[["flowers",3,5],["flowers",6,5],["flowers",15,5],["flowers",3,12],["flowers",15,12],["flowers",12,8]]};
+Object.values(Scenes).forEach(sc=>{const S=[[0,0,sc.w,1.4],[0,0,1,sc.h],[sc.w-1,0,1,sc.h],[0,sc.h-1,sc.w,1]];
+ sc.houses.forEach(o=>S.push(o.slice(0,4)));sc.trees.forEach(o=>S.push([o[0]+.3,o[1]+.55,.4,.4]));
+ sc.bushes.forEach(o=>S.push([o[0]+.15,o[1]+.4,.7,.5]));sc.wells.forEach(o=>S.push([o[0]+.1,o[1]+.1,.8,.8]));
+ sc.props.forEach(([k,x,y])=>{const z=PROPS[k].solid;if(z)S.push([x+z[0],y+z[1],z[2],z[3]])});sc.solids=S});
+/* colisão: os pés do personagem (caixa 0,5 x 0,28 tile) contra os sólidos da cena */
+const blocked=(sc,x,y)=>{const l=x-.25,r=x+.25,t=y-.28;
+ return l<0||t<0||r>sc.w||y>sc.h||sc.solids.some(s=>l<s[0]+s[2]&&r>s[0]&&t<s[1]+s[3]&&y>s[1])};
+Registry.add({id:"maps",title:"Mapas",path:"src/modules/maps/",status:"demo jogável",
+ desc:"Cenas de Aelyndor: chão, objetos, limites e movimento. Por enquanto existe só a Vila de Pedra Baixa.",
+ newState:()=>({at:"pedra-baixa",visited:[],pos:{x:9.5,y:7,face:"down"}}),
+ fix(s){if(!Scenes[s.at])s.at="pedra-baixa";const sc=Scenes[s.at],p=s.pos;
+  if(!p||!isFinite(p.x)||!isFinite(p.y)||blocked(sc,p.x,p.y))s.pos={x:sc.spawn.x,y:sc.spawn.y,face:"down"};
+  if(!Array.isArray(s.visited))s.visited=[];if(!s.visited.includes(s.at))s.visited.push(s.at)},
+ reduce(s,a){
+  if(a.type==="maps/visit"){s.at=a.id;if(!s.visited.includes(a.id))s.visited.push(a.id);
+   const sp=Scenes[a.id].spawn;s.pos={x:sp.x,y:sp.y,face:"down"}}
+  if(a.type==="maps/move"){const sc=Scenes[s.at],p=s.pos,d=3.6*Math.min(a.dt,.1),n=Math.max(1,Math.ceil(d/.07)),sx=a.dx*d/n,sy=a.dy*d/n;
+   for(let i=0;i<n;i++){if(!blocked(sc,p.x+sx,p.y))p.x+=sx;if(!blocked(sc,p.x,p.y+sy))p.y+=sy}
+   if(a.dx||a.dy)p.face=Math.abs(a.dx)>Math.abs(a.dy)?(a.dx>0?"right":"left"):(a.dy>0?"down":"up")}}});
+Registry.add({id:"characters",title:"Personagens",path:"src/modules/characters/",status:"esqueleto",
+ desc:"Herói, aliados, inimigos e atributos.",
+ newState:()=>({player:{id:"p1",name:"Viajante",level:1}})});
+Registry.add({id:"combat",title:"Combate",path:"src/modules/combat/",status:"esqueleto",
+ desc:"Batalhas, turnos, habilidades e resultados.",newState:()=>({active:false})});
+Registry.add({id:"inventory",title:"Inventário",path:"src/modules/inventory/",status:"esqueleto",
+ desc:"Itens, equipamentos e moedas.",newState:()=>({gold:0,items:[]})});
+Registry.add({id:"quests",title:"Missões",path:"src/modules/quests/",status:"esqueleto",
+ desc:"Missões ativas, concluídas e objetivos.",newState:()=>({active:[],done:[]})});
+Registry.add({id:"save",title:"Salvamento local",path:"src/core/save.js",status:"funcional",
+ desc:"Salva e carrega no navegador por meio de um adaptador, que poderá ser trocado por nuvem no futuro."});
+Registry.add({id:"input",title:"Controles",path:"src/core/input.js",status:"funcional",
+ desc:"Teclado (WASD e setas) e analógico virtual para celular. Entrega só uma direção ao jogo."});
+Registry.add({id:"scene",title:"Cena e desenho",path:"src/ui/scene-view.js",status:"funcional",
+ desc:"Relógio do jogo, câmera e desenho da cena com formas simples. A arte definitiva substitui só este módulo."});
+Registry.add({id:"net",title:"Rede e multiplayer",path:"src/net/",status:"futuro",
+ desc:"Desativado de propósito nesta etapa. Reservado para o online."});
+
+/* === MÓDULO core/game.js (estado em JSON puro + dispatch) === */
+const Game={state:null,
+ slices(s){Registry.list.forEach(m=>{if(m.newState&&!s[m.id])s[m.id]=m.newState()});return s},
+ fresh(){this.state=this.slices({meta:{v:CONFIG.saveVersion,created:Date.now(),saved:null}});
+  this.dispatch({type:"maps/visit",id:"pedra-baixa"})},
+ load(d){this.state=this.slices(d);Registry.list.forEach(m=>m.fix&&m.fix(this.state[m.id]))},
+ dispatch(a){const m=Registry.get(a.type.split("/")[0]); /* futuro multiplayer: enviar ao servidor */
+  if(m&&m.reduce)m.reduce(this.state[m.id],a)}};
+
+/* === MÓDULO core/save.js (adaptador local, trocável por nuvem) === */
+const LocalAdapter={key:"loe:slot1",mem:null,
+ read(){try{const r=localStorage.getItem(this.key);return r?JSON.parse(r):this.mem}catch(e){return this.mem}},
+ write(d){this.mem=d;try{localStorage.setItem(this.key,JSON.stringify(d));return true}catch(e){return false}}};
+const Save={adapter:LocalAdapter,
+ async load(){const d=await this.adapter.read();return d&&d.meta&&d.meta.v===CONFIG.saveVersion?d:null},
+ async save(s){s.meta.saved=Date.now();return this.adapter.write(s)}};
+
+/* === MÓDULO net/client.js (DESATIVADO nesta etapa) === */
+const Net={enabled:false,connect(){throw new Error("Multiplayer ainda não implementado.")}};
+
+/* === MÓDULO core/input.js (teclado + analógico virtual) === */
+const Input={keys:new Set(),stick:{x:0,y:0},
+ MOVE:["ArrowUp","ArrowDown","ArrowLeft","ArrowRight","KeyW","KeyA","KeyS","KeyD"],
+ vec(){const k=this.keys,h=c=>k.has(c)?1:0;
+  const x=h("ArrowRight")+h("KeyD")-h("ArrowLeft")-h("KeyA")+this.stick.x,
+   y=h("ArrowDown")+h("KeyS")-h("ArrowUp")-h("KeyW")+this.stick.y,l=Math.hypot(x,y);
+  return l>1?{x:x/l,y:y/l}:{x,y}},
+ reset(){this.keys.clear();this.stick={x:0,y:0}},
+ bindPad(pad){const knob=pad.firstElementChild;let on=false,id;
+  const aim=e=>{const r=pad.getBoundingClientRect(),R=r.width/2||60;
+   let dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+r.height/2);const l=Math.hypot(dx,dy);
+   if(l<8){this.stick={x:0,y:0};knob.style.transform="";return}
+   const k=Math.min(l,R)/l;dx*=k;dy*=k;this.stick={x:dx/R,y:dy/R};knob.style.transform=`translate(${dx*.6}px,${dy*.6}px)`};
+  const end=e=>{if(on&&e.pointerId===id){on=false;this.stick={x:0,y:0};knob.style.transform=""}};
+  pad.addEventListener("pointerdown",e=>{e.preventDefault();on=true;id=e.pointerId;try{pad.setPointerCapture(id)}catch(_){}aim(e)});
+  pad.addEventListener("pointermove",e=>{if(on&&e.pointerId===id)aim(e)});
+  pad.addEventListener("contextmenu",e=>e.preventDefault());
+  ["pointerup","pointercancel","lostpointercapture"].forEach(n=>pad.addEventListener(n,end))}};
+addEventListener("keydown",e=>{if(Loop.on&&Input.MOVE.includes(e.code)){Input.keys.add(e.code);e.preventDefault()}});
+addEventListener("keyup",e=>Input.keys.delete(e.code));
+addEventListener("blur",()=>Input.reset());
+
+/* === MÓDULO core/loop.js (relógio, movimento suave e câmera; para sozinho quando a cena sai da tela) === */
+const Loop={on:false,tok:0,last:0,t:0,walk:0,vx:0,vy:0,
+ start(){const k=++this.tok;this.on=true;this.vx=this.vy=0;View.cam.at=null;this.fit();this.last=performance.now();
+  const tick=now=>{if(k!==this.tok)return;
+   if(!document.getElementById("cv")){this.on=false;Input.reset();return}
+   this.step(Math.max(0,Math.min((now-this.last)/1000,.05)));this.last=now;requestAnimationFrame(tick)};
+  requestAnimationFrame(tick)},
+ fit(){const cv=document.getElementById("cv");if(cv)View.fit(cv,Scenes[Game.state.maps.at])},
+ step(dt){const v=Input.vec(),a=1-Math.exp(-14*dt);   /* a velocidade acompanha o controle com suavidade */
+  this.vx+=(v.x-this.vx)*a;this.vy+=(v.y-this.vy)*a;
+  if(!v.x&&!v.y&&Math.hypot(this.vx,this.vy)<.03)this.vx=this.vy=0;
+  const sp=Math.hypot(this.vx,this.vy);this.t+=dt;this.walk+=sp*dt*9;
+  if(sp>0)Game.dispatch({type:"maps/move",dx:this.vx,dy:this.vy,dt});
+  View.draw(document.getElementById("cv"),Game.state.maps,{t:this.t,dt,sp,walk:this.walk})}};
+["resize","orientationchange"].forEach(n=>addEventListener(n,()=>Loop.on&&Loop.fit()));
+if(window.visualViewport)visualViewport.addEventListener("resize",()=>Loop.on&&Loop.fit());
+
+/* === MÓDULO ui/scene-view.js (desenho com formas simples; arte definitiva entra aqui) === */
+const TS=32,OUT="#1b1410";
+const hash=(x,y)=>((x*73856093)^(y*19349663))>>>0;
+const circ=(g,x,y,r,c,o)=>{g.fillStyle=c;g.beginPath();g.arc(x,y,r,0,7);g.fill();if(o){g.lineWidth=1.4;g.strokeStyle=OUT;g.stroke()}};
+const ell=(g,c,x,y,rx,ry)=>{g.fillStyle=c;g.beginPath();g.ellipse(x,y,rx,ry,0,0,7);g.fill()};
+const box=(g,c,x,y,w,h)=>{g.fillStyle=c;g.fillRect(x,y,w,h)};
+const part=(g,c,x,y,w,h)=>{box(g,c,x,y,w,h);g.lineWidth=1.4;g.strokeStyle=OUT;g.strokeRect(x,y,w,h)};
+const glow=(g,x,y,r,a)=>{for(let i=3;i>0;i--)circ(g,x,y,r*i/3,"rgba(255,190,80,"+a*.3+")")};
+const DRAW={ /* objetos de cena: (g, X, Y em pixels de tile, tempo) */
+ barrel:(g,X,Y)=>{ell(g,"rgba(0,0,0,.2)",X+16,Y+29,14,5);box(g,"#8a5a32",X+7,Y+11,18,18);ell(g,"#8a5a32",X+16,Y+29,9,4);ell(g,"#b07a45",X+16,Y+11,9,4.5);box(g,"#3b2a1d",X+7,Y+16,18,2);box(g,"#3b2a1d",X+7,Y+24,18,2)},
+ crate:(g,X,Y)=>{ell(g,"rgba(0,0,0,.2)",X+16,Y+29,14,5);box(g,"#a9783f",X+5,Y+10,22,19);box(g,"#6b4526",X+5,Y+10,22,3);box(g,"#6b4526",X+5,Y+26,22,3);box(g,"#6b4526",X+5,Y+10,3,19);box(g,"#6b4526",X+24,Y+10,3,19);box(g,"#8a5a32",X+13,Y+13,6,13)},
+ hay:(g,X,Y)=>{ell(g,"rgba(0,0,0,.2)",X+16,Y+29,15,5);box(g,"#d9b441",X+4,Y+11,24,18);ell(g,"#e8c85a",X+16,Y+11,12,4);box(g,"#a8862c",X+4,Y+17,24,2);box(g,"#a8862c",X+4,Y+23,24,2)},
+ rocks:(g,X,Y)=>{ell(g,"#7d8187",X+13,Y+25,8,6);ell(g,"#9aa0a6",X+12,Y+23,6,4);ell(g,"#6d7176",X+22,Y+27,5,4)},
+ lamp:(g,X,Y,t)=>{ell(g,"rgba(0,0,0,.2)",X+16,Y+29,6,3);box(g,"#3b2f26",X+14,Y-14,4,43);box(g,"#3b2f26",X+10,Y-18,12,3);glow(g,X+16,Y-9,16*(.85+.15*Math.sin(t*7+X)),.6);box(g,"#f6c860",X+12,Y-14,8,9)},
+ banner:(g,X,Y,t)=>{ell(g,"rgba(0,0,0,.2)",X+16,Y+29,6,3);box(g,"#5a3f26",X+15,Y-34,3,63);box(g,"#8a8f96",X+13,Y-37,7,4);const w=Math.sin(t*3+X)*2;
+  g.fillStyle="#b3262b";g.beginPath();g.moveTo(X+18,Y-32);g.lineTo(X+38+w,Y-30);g.lineTo(X+36-w,Y-4);g.lineTo(X+18,Y-8);g.fill();
+  g.fillStyle="#f2a21b";g.beginPath();g.moveTo(X+28,Y-27);g.quadraticCurveTo(X+34,Y-19,X+28,Y-12);g.quadraticCurveTo(X+22,Y-19,X+28,Y-27);g.fill()},
+ sign:(g,X,Y)=>{ell(g,"rgba(0,0,0,.2)",X+16,Y+29,7,3);box(g,"#5a3f26",X+14,Y+6,4,23);box(g,"#9a6b3a",X+4,Y+6,22,8);box(g,"#9a6b3a",X+8,Y+16,20,7);box(g,"#5a3f26",X+7,Y+9.5,14,1.5);box(g,"#5a3f26",X+11,Y+19,14,1.5)},
+ stall:(g,X,Y)=>{ell(g,"rgba(0,0,0,.2)",X+32,Y+30,32,6);box(g,"#7a5230",X+3,Y-8,3,36);box(g,"#7a5230",X+58,Y-8,3,36);box(g,"#a9783f",X+4,Y+12,56,16);box(g,"#6b4526",X+4,Y+12,56,3);
+  [[10,"#c0392b"],[28,"#e8c85a"],[44,"#6aa84f"]].forEach(([x,c])=>{circ(g,X+x,Y+9,3,c);circ(g,X+x+6,Y+9,3,c);circ(g,X+x+3,Y+6,3,c)});
+  for(let i=0;i<8;i++){const c=i%2?"#f1ede0":"#c0392b";box(g,c,X+i*8,Y-20,8,14);circ(g,X+i*8+4,Y-6,4,c)}},
+ cart:(g,X,Y)=>{ell(g,"rgba(0,0,0,.2)",X+32,Y+31,30,5);box(g,"#8a5a32",X+6,Y+8,52,14);box(g,"#6b4526",X+6,Y+8,52,3);box(g,"#d9b441",X+8,Y+4,48,6);box(g,"#5a3f26",X+58,Y+14,12,3);
+  [X+16,X+46].forEach(x=>{circ(g,x,Y+24,8,"#3b2a1d");circ(g,x,Y+24,5.5,"#8a5a32");circ(g,x,Y+24,1.8,"#3b2a1d")})},
+ flowers:(g,X,Y)=>{for(let i=0;i<7;i++){const h=hash(X+i*13,Y+i*7),x=X+4+h%24,y=Y+6+(h>>>6)%20;box(g,"#3b7a35",x,y,1.5,5);circ(g,x,y,2.6,["#e8c3e8","#f2d34a","#f4f4f4","#ff9aa8"][h%4])}}};
+const hedge=(g,x,y)=>{const h=hash(x,y);circ(g,(x+.5)*TS,(y+.5)*TS,.64*TS,"#2a5527");circ(g,(x+.42)*TS,(y+.4)*TS,.36*TS,"#3d7a37");circ(g,(x+.62)*TS,(y+.62)*TS,.22*TS,"#2f6a2c");
+ if(h%3===0)circ(g,(x+.25+(h%5)/10)*TS,(y+.25+((h>>>3)%5)/10)*TS,2,"#d9483b")};
+const fence=(g,sc,x)=>{const X=x*TS,Y=(sc.h-1)*TS,a=sc.gate[0],b=a+sc.gate[1];
+ if(x>=a&&x<b){box(g,"#5a3f26",X,Y+.1*TS,TS,.85*TS);box(g,"#7a5a37",X,Y+.3*TS,TS,.1*TS);box(g,"#7a5a37",X,Y+.65*TS,TS,.1*TS);
+  if(x===a)box(g,"#8a8f96",X-3,Y,6,TS);if(x===b-1)box(g,"#8a8f96",X+TS-3,Y,6,TS)}
+ else{box(g,"#7a5a37",X,Y+.35*TS,TS,.1*TS);box(g,"#7a5a37",X,Y+.62*TS,TS,.1*TS);box(g,"#8b6a43",X+.4*TS,Y+.15*TS,.2*TS,.8*TS);box(g,"#a67c4e",X+.4*TS,Y+.15*TS,.2*TS,3)}};
+const tree=(g,x,y)=>{const h=hash(x,y),X=(x+.5)*TS,Y=(y+1)*TS,s=.9+(h%3)*.08;
+ ell(g,"rgba(0,0,0,.22)",X,Y-1,.5*TS,.15*TS);box(g,"#6b4a2f",X-.1*TS,Y-.6*TS,.2*TS,.55*TS);box(g,"#4f351f",X+.02*TS,Y-.6*TS,.08*TS,.55*TS);
+ circ(g,X,Y-1.2*TS*s,.66*TS*s,"#2b6a2e");circ(g,X-.32*TS,Y-.95*TS*s,.48*TS*s,"#37803a");circ(g,X+.3*TS,Y-TS*s,.46*TS*s,"#44913f");circ(g,X-.1*TS,Y-1.35*TS*s,.3*TS*s,"#5aa84c");
+ if(h%2)for(let i=0;i<3;i++)circ(g,X+((h>>>(i*3))%26)-13,Y-(.8+((h>>>(i*2+1))%8)/10)*TS,1.8,"#d9483b")};
+const bush=(g,x,y)=>{const X=(x+.5)*TS,Y=(y+.85)*TS;ell(g,"rgba(0,0,0,.2)",X,Y,.4*TS,.1*TS);circ(g,X-.18*TS,Y-.18*TS,.28*TS,"#2f6a30");circ(g,X+.18*TS,Y-.18*TS,.28*TS,"#2f6a30");circ(g,X,Y-.3*TS,.3*TS,"#3b8038");circ(g,X-.06*TS,Y-.38*TS,.12*TS,"#5aa84c")};
+const well=(g,x,y)=>{const X=x*TS,Y=y*TS;ell(g,"rgba(0,0,0,.2)",X+16,Y+30,15,5);circ(g,X+16,Y+22,12,"#8a8f96",1);circ(g,X+16,Y+21,8,"#26435f");
+ box(g,"#6b4a2f",X+3,Y-2,3,22);box(g,"#6b4a2f",X+26,Y-2,3,22);g.fillStyle="#8a3f2f";g.beginPath();g.moveTo(X-1,Y+1);g.lineTo(X+16,Y-12);g.lineTo(X+33,Y+1);g.fill()};
+const house=(g,[x,y,w,h,roof],t,i)=>{const X=x*TS,Y=y*TS,W=w*TS,H=h*TS,dx=X+W/2;
+ box(g,"rgba(0,0,0,.2)",X+4,Y+H-3,W+4,8);box(g,"#e0d2ae",X,Y+TS,W,H-TS);box(g,"#8b8478",X,Y+H-.3*TS,W,.3*TS);
+ for(let k=0;k<=w;k++)box(g,"#5a3f2a",X+k*TS-(k===w?3:0),Y+1.3*TS,3,H-1.6*TS);
+ box(g,"#5a3f2a",X,Y+1.3*TS,W,3);box(g,"#5a3f2a",X,Y+H-.3*TS-3,W,3);
+ g.strokeStyle="#5a3f2a";g.lineWidth=2.5;g.beginPath();g.moveTo(X+3,Y+1.4*TS);g.lineTo(X+TS-2,Y+H-.4*TS);g.moveTo(X+W-3,Y+1.4*TS);g.lineTo(X+W-TS+2,Y+H-.4*TS);g.stroke();
+ g.fillStyle=roof;g.beginPath();g.moveTo(X-8,Y+1.35*TS);g.lineTo(X+10,Y-2);g.lineTo(X+W-10,Y-2);g.lineTo(X+W+8,Y+1.35*TS);g.fill();
+ for(let r=1;r<5;r++)box(g,"rgba(0,0,0,.2)",X-8+r*3.2,Y-2+r*.27*TS,W+16-r*6.4,2.2);
+ box(g,"rgba(255,255,255,.18)",X+10,Y-2,W-20,3);box(g,"rgba(0,0,0,.22)",X,Y+1.35*TS,W,5);
+ const cx=X+W-.9*TS;box(g,"#7d7468",cx,Y-.2*TS,.4*TS,.6*TS);box(g,"#5d564c",cx-1,Y-.25*TS,.4*TS+2,4);
+ for(let k=0;k<3;k++){const u=(t*.35+k/3+i*.2)%1;circ(g,cx+6+u*12,Y-.3*TS-u*34,3+u*7,"rgba(225,225,225,"+(.5*(1-u)).toFixed(2)+")")}
+ [X+.42*TS,X+W-.92*TS].forEach(wx=>{box(g,"#5a3f2a",wx-2,Y+1.5*TS-2,.5*TS+4,.5*TS+4);box(g,"#f3d27a",wx,Y+1.5*TS,.5*TS,.5*TS);box(g,"#5a3f2a",wx+.23*TS,Y+1.5*TS,2,.5*TS);box(g,"#5a3f2a",wx,Y+1.73*TS,.5*TS,2)});
+ box(g,"#3d2a1b",dx-.4*TS,Y+H-1.2*TS,.8*TS,1.2*TS);circ(g,dx,Y+H-1.2*TS,.4*TS,"#3d2a1b");box(g,"#7a5230",dx-.3*TS,Y+H-1.05*TS,.6*TS,1.05*TS);circ(g,dx+.14*TS,Y+H-.5*TS,1.4,"#e0b44a");
+ box(g,"#8b8478",dx-.5*TS,Y+H-3,TS,6);glow(g,dx+.68*TS,Y+H-.8*TS,13*(.85+.15*Math.sin(t*6+i)),.6);box(g,"#f6c860",dx+.64*TS,Y+H-.88*TS,5,7)};
+const hero=(g,p,fr)=>{const u=TS,X=p.x*u,Y=p.y*u,f=p.face,mv=fr.sp>0,sw=mv?Math.sin(fr.walk):0,bob=mv?-Math.abs(Math.cos(fr.walk))*2:0;
+ ell(g,"rgba(0,0,0,.3)",X,Y,.36*u,.12*u);g.strokeStyle="rgba(255,236,160,.8)";g.lineWidth=2;g.beginPath();g.ellipse(X,Y,.46*u,.17*u,0,0,7);g.stroke();
+ const cloak=()=>part(g,"#a32d2d",X-.32*u,Y-.95*u+bob,.64*u,.66*u);
+ if(f!=="up")cloak();
+ part(g,"#3b2a1d",X-.21*u,Y-.3*u,.17*u,.3*u+sw*.07*u);part(g,"#3b2a1d",X+.04*u,Y-.3*u,.17*u,.3*u-sw*.07*u);
+ part(g,"#2f74c0",X-.25*u,Y-.85*u+bob,.5*u,.58*u);box(g,"#e0b44a",X-.25*u,Y-.5*u+bob,.5*u,.07*u);
+ part(g,"#2a62a3",X-.36*u,Y-.8*u+bob+sw*.04*u,.11*u,.34*u);part(g,"#2a62a3",X+.25*u,Y-.8*u+bob-sw*.04*u,.11*u,.34*u);
+ if(f==="up")cloak();
+ circ(g,X,Y-1.05*u+bob,.24*u,"#f0c9a0",1);
+ g.fillStyle="#a32d2d";g.beginPath();g.arc(X,Y-1.08*u+bob,.29*u,Math.PI,0);g.closePath();g.fill();g.lineWidth=1.4;g.strokeStyle=OUT;g.stroke();
+ (f==="down"?[-.09,.09]:f==="left"?[-.12]:f==="right"?[.12]:[]).forEach(d=>box(g,OUT,X+d*u-1.2,Y-1.02*u+bob,2.4,3.4))};
+const View={S:40,dpr:1,cw:300,ch:200,cam:{x:0,y:0,at:null},
+ /* ajusta o tamanho do canvas ao espaço livre da tela e escolhe o zoom (tile em pixels) */
+ fit(cv,sc){const pl=cv.closest(".play")||cv.parentElement,vv=window.visualViewport,
+   W=Math.floor(pl.getBoundingClientRect().width)||innerWidth,
+   H=Math.max(160,Math.floor((vv?vv.height:innerHeight)-cv.parentElement.getBoundingClientRect().top-8-(parseFloat(getComputedStyle(document.documentElement).paddingBottom)||0)));
+  let S=Math.min(56,Math.max(Math.min(W/11,H/9),30));S=Math.min(56,Math.max(S,H/sc.h,W/sc.w));
+  const cw=Math.floor(Math.min(W,sc.w*S)),ch=Math.floor(Math.min(H,sc.h*S)),D=Math.min(window.devicePixelRatio||1,2);
+  cv.style.width=cw+"px";cv.style.height=ch+"px";cv.width=Math.round(cw*D);cv.height=Math.round(ch*D);
+  Object.assign(this,{S,dpr:D,cw,ch})},
+ draw(cv,m,fr){const sc=Scenes[m.at],p=m.pos,g=cv.getContext("2d"),S=this.S,D=this.dpr,cam=this.cam,vw=this.cw/S,vh=this.ch/S;
+  const tx=Math.max(0,Math.min(p.x-vw/2,sc.w-vw)),ty=Math.max(0,Math.min(p.y-.7-vh/2,sc.h-vh));
+  if(cam.at!==m.at){cam.at=m.at;cam.x=tx;cam.y=ty}else{const a=1-Math.exp(-8*fr.dt);cam.x+=(tx-cam.x)*a;cam.y+=(ty-cam.y)*a}
+  g.setTransform(1,0,0,1,0,0);box(g,"#5b8a3a",0,0,cv.width,cv.height);
+  const k=S*D/TS;g.setTransform(k,0,0,k,-Math.round(cam.x*S*D),-Math.round(cam.y*S*D));
+  const x0=Math.max(0,Math.floor(cam.x)-1),x1=Math.min(sc.w,Math.ceil(cam.x+vw)+1),y0=Math.max(0,Math.floor(cam.y)-1),y1=Math.min(sc.h,Math.ceil(cam.y+vh)+1);
+  for(let y=y0;y<y1;y++)for(let x=x0;x<x1;x++){const h=hash(x,y);box(g,h%7===0?"#5a8a3a":h%5===0?"#6a9a45":"#62923f",x*TS,y*TS,TS+.5,TS+.5);
+   if(h%3===0)box(g,"#4f7f33",x*TS+(h>>>3)%28,y*TS+(h>>>9)%24,1.5,4)}
+  sc.paths.forEach(r=>{box(g,"#b99d6b",r[0]*TS,r[1]*TS,r[2]*TS,r[3]*TS);
+   if(r[2]>=r[3]){box(g,"#8f7648",r[0]*TS,r[1]*TS,r[2]*TS,2);box(g,"#8f7648",r[0]*TS,(r[1]+r[3])*TS-2,r[2]*TS,2)}
+   else{box(g,"#8f7648",r[0]*TS,r[1]*TS,2,r[3]*TS);box(g,"#8f7648",(r[0]+r[2])*TS-2,r[1]*TS,2,r[3]*TS)}
+   for(let i=0;i<r[2]*r[3]*3;i++){const h=hash(i+r[0]*31,r[1]*17+7);box(g,"#a38752",(r[0]+(h%100)/100*r[2])*TS,(r[1]+((h>>>8)%100)/100*r[3])*TS,3,2)}});
+  {const[a,b,c,d]=sc.plaza;for(let y=Math.max(b,y0);y<Math.min(b+d,y1);y++)for(let x=Math.max(a,x0);x<Math.min(a+c,x1);x++){box(g,"#8f8c84",x*TS,y*TS,TS,TS);
+   for(let i=0;i<4;i++){const h=hash(x*4+i,y*3+i);box(g,["#b5b1a6","#a9a59a","#bdb9ae"][h%3],x*TS+(i%2)*16+1,y*TS+(i>>1)*16+1,14,14)}}}
+  sc.decor.forEach(([n,x,y])=>DRAW[n](g,x*TS,y*TS,fr.t));
+  const q=[],vis=(x,y)=>x>=x0-3&&x<=x1+3&&y>=y0-4&&y<=y1+3;
+  for(let x=x0;x<x1;x++){q.push([1,()=>hedge(g,x,0)]);q.push([sc.h,()=>fence(g,sc,x)])}
+  for(let y=Math.max(1,y0);y<Math.min(sc.h-1,y1);y++){q.push([y+1,()=>hedge(g,0,y)]);q.push([y+1,()=>hedge(g,sc.w-1,y)])}
+  sc.houses.forEach((o,i)=>vis(o[0],o[1])&&q.push([o[1]+o[3],()=>house(g,o,fr.t,i)]));
+  sc.trees.forEach(o=>vis(o[0],o[1])&&q.push([o[1]+1,()=>tree(g,o[0],o[1])]));
+  sc.bushes.forEach(o=>vis(o[0],o[1])&&q.push([o[1]+1,()=>bush(g,o[0],o[1])]));
+  sc.wells.forEach(o=>vis(o[0],o[1])&&q.push([o[1]+1,()=>well(g,o[0],o[1])]));
+  sc.props.forEach(([n,x,y])=>vis(x,y)&&q.push([y+PROPS[n].h,()=>DRAW[n](g,x*TS,y*TS,fr.t)]));
+  q.push([p.y,()=>hero(g,p,fr)]);q.sort((a,b)=>a[0]-b[0]).forEach(e=>e[1]())}};
+
+/* === MÓDULO ui/screens.js === */
+const $=document.getElementById("app");
+const esc=s=>String(s).replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+const fmt=t=>t?new Date(t).toLocaleString("pt-BR",{dateStyle:"short",timeStyle:"short"}):"sem data";
+const st=s=>`<i class="st">${s}</i>`;
+const say=(t,ms=3200)=>{const m=document.getElementById("msg");if(!m)return;m.textContent=t;m.classList.add("show");
+ clearTimeout(say.k);say.k=setTimeout(()=>{m.classList.remove("show");m.textContent=""},ms)};
+const Screens={
+ async title(ask){
+  const sv=await Save.load();
+  const menu=ask
+   ?`<p class="note">Já existe um jogo salvo em ${fmt(sv&&sv.meta.saved)}. Um novo jogo vai substituí-lo.</p>
+     <button class="btn" data-act="substituir">Substituir e começar</button>
+     <button class="btn ghost" data-act="menu">Cancelar</button>`
+   :`<button class="btn" data-act="novo">Novo Jogo</button>
+     <button class="btn" data-act="continuar"${sv?"":" disabled"}>Continuar${sv?`<small>salvo em ${fmt(sv.meta.saved)}</small>`:""}</button>
+     <button class="btn ghost" data-act="estrutura">Estrutura do projeto</button>`;
+  $.innerHTML=`<section class="title"><div class="flames" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+   <h1>Legend of Eternity</h1><p class="camp">${C.title}</p><p class="sub">${C.subtitle}</p>
+   <p class="mut">Mundo de ${C.world}</p><nav class="menu">${menu}</nav>
+   <p class="mut small">Versão ${CONFIG.version}. Um jogador, jogo local, sem recursos online.</p></section>`;
+ },
+ jogo(){
+  const m=Game.state.maps,sc=Scenes[m.at];
+  $.innerHTML=`<section class="play"><header class="hud">
+   <button class="btn ghost sm" data-act="menu">Tela inicial</button>
+   <button class="btn ghost sm" data-act="hub">Painel</button>
+   <button class="btn ghost sm" data-act="salvar">Salvar</button></header>
+   <div class="view"><canvas id="cv" role="img" aria-label="Mapa de ${sc.name}"></canvas>
+    <p class="region">${sc.name}</p><p id="msg" class="toast" role="status" aria-live="polite"></p></div>
+   <div class="pad" id="pad"><i></i></div></section>`;
+  Input.reset();Input.bindPad(document.getElementById("pad"));Loop.start();
+  say("Mova-se com WASD ou as setas. No celular, arraste o círculo.",4500)
+ },
+ hub(){
+  const s=Game.state,loc=Scenes[s.maps.at];
+  $.innerHTML=`<section><h2>${C.title}</h2>
+   <p class="mut">Capítulo ${s.story.chapter}: Prólogo. Você está em ${esc(loc?loc.name:s.maps.at)}.</p>
+   <div class="lore"><p>Em ${C.world}, o reino de Eldoria é guiado por seis chamas. Sua jornada começa aqui.</p>
+    <p class="mut small">Texto provisório. A narrativa completa virá na próxima etapa.</p></div>
+   <div class="toc">${Registry.list.filter(m=>m.newState).map(m=>
+    `<button data-act="modulo" data-arg="${m.id}"><span>${m.title}</span>${st(m.status)}</button>`).join("")}</div>
+   <button class="btn wide" data-act="jogo">Voltar ao jogo</button>
+   <div class="row" style="margin-top:10px"><button class="btn" data-act="salvar">Salvar jogo</button><button class="btn ghost" data-act="menu">Menu inicial</button></div>
+   <p id="msg" class="mut" role="status" aria-live="polite"></p></section>`;
+ },
+ modulo(id){
+  const m=Registry.get(id);
+  $.innerHTML=`<section><button class="btn ghost back" data-act="hub">Voltar</button>
+   <h2>${m.title}</h2><p>${st(m.status)}</p><p>${m.desc}</p>
+   <p class="mut">Arquivo futuro: <code>${m.path}</code></p>
+   <h3>Estado atual deste módulo</h3><pre>${esc(JSON.stringify(Game.state[m.id],null,1))}</pre>
+   <p class="mut">Apenas esqueleto: as regras deste sistema serão criadas nas próximas etapas.</p></section>`;
+ },
+ estrutura(){
+  $.innerHTML=`<section><button class="btn ghost back" data-act="menu">Voltar</button>
+   <h2>Estrutura do projeto</h2>
+   <p class="mut">Versão ${CONFIG.version}. Modo ${CONFIG.mode}. Rede: ${Net.enabled?"ativa":"desativada"}.</p>
+   ${Registry.list.map(m=>`<div class="item"><b>${m.title}</b> ${st(m.status)}<br><code>${m.path}</code><br><span class="mut">${m.desc}</span></div>`).join("")}
+   <h3>Regras para o futuro multiplayer</h3>
+   <ul><li>Todo o estado do jogo é dado simples (JSON).</li><li>Toda mudança passa por <code>Game.dispatch</code>.</li><li>Salvamento e rede são adaptadores trocáveis.</li></ul></section>`;
+ }
+};
+
+/* === MÓDULO ui/actions.js === */
+const Act={
+ async novo(){(await Save.load())?Screens.title(true):Act.substituir()},
+ substituir(){Game.fresh();Screens.jogo()},
+ async continuar(){const d=await Save.load();if(d){Game.load(d);Screens.jogo()}else Screens.title()},
+ menu:()=>Screens.title(),
+ estrutura:()=>Screens.estrutura(),
+ hub:()=>Screens.hub(),
+ jogo:()=>Screens.jogo(),
+ modulo:id=>Screens.modulo(id),
+ async salvar(){const ok=await Save.save(Game.state);
+  say(ok?`Jogo salvo em ${fmt(Game.state.meta.saved)}.`
+   :"Salvamento local indisponível neste navegador: o progresso vale só enquanto esta página estiver aberta.")}
+};
+document.addEventListener("click",e=>{const b=e.target.closest("[data-act]");
+ if(b&&!b.disabled&&Act[b.dataset.act])Act[b.dataset.act](b.dataset.arg)});
+Screens.title();
+</script>
+</body>
+</html>
